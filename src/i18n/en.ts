@@ -68,8 +68,6 @@ export const en: Content = {
       ],
     },
     story: {
-      heading: 'The story of Ippachi',
-      lead: 'A small single-story wooden minshuku in the village of Anbo, on the east side of Yakushima. Here is what matters to us.',
       episodes: [
         {
           kind: 'craft',

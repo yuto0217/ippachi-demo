@@ -10,6 +10,7 @@ export const en: Content = {
     notice: 'This website is a sample created for a proposal.',
   },
   innName: 'Minshuku Ippachi',
+  area: 'ANBO, YAKUSHIMA',
   nav: {
     home: 'Home',
     rooms: 'Rooms',
@@ -64,12 +65,37 @@ export const en: Content = {
       body: [
         'Ippachi is a single-story wooden minshuku in a quiet, sunny spot just off the prefectural road in Anbo, Yakushima. Dinner is 11 dishes of fish from the waters around Yakushima, and, unusually for Yakushima, it is served in your room.',
         'Birdsong in the morning and evening, and a sky full of stars at night. We leave out TVs in the rooms on purpose, so you can feel Yakushima’s nature.',
-        'We hope to welcome you warmly, so that you will want to stay with us again.',
       ],
     },
-    history: {
-      heading: 'Our history',
-      items: [],
+    story: {
+      heading: 'The story of Ippachi',
+      lead: 'A small single-story wooden minshuku in the village of Anbo, on the east side of Yakushima. Here is what matters to us.',
+      episodes: [
+        {
+          kind: 'craft',
+          label: 'What we care about',
+          title: 'Local fish, different every day',
+          body: [
+            'Our dinner has no fixed menu. We serve 11 dishes of seasonal fish from the waters around Yakushima: sashimi, fried, grilled and simmered. We change the dishes every day so guests staying several nights never tire of them.',
+          ],
+        },
+        {
+          kind: 'land',
+          label: 'This place',
+          title: 'The mountains and river of Anbo',
+          body: [
+            'From Matsumine Bridge, about a 15-minute walk from the inn, you can look over the Anbo River gorge and the village of Anbo. From our parking lot you can see Mt. Myojo, long revered by the people of Anbo as a sacred mountain.',
+          ],
+        },
+        {
+          kind: 'future',
+          label: 'Looking ahead',
+          title: 'Relax in Yakushima’s nature',
+          body: [
+            'On the day of an early-morning hike to Jomon Sugi or Mt. Miyanoura, we can make your breakfast into a boxed lunch. After a day on the mountain, rest well in your quiet room. We hope to welcome you warmly, so that you will want to stay with us again.',
+          ],
+        },
+      ],
     },
     local: {
       heading: 'About Anbo, Yakushima',

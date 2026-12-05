@@ -5,9 +5,8 @@ import { formatYen } from '../booking/client'
 import { pick } from '../booking/content'
 import { usePlans } from '../booking/useContent'
 import { SiteFrame } from '../components/SiteFrame'
-import { Heading, Icon, Reveal } from '../components/ui'
+import { Heading, Icon, KeepWords, Reveal } from '../components/ui'
 import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
-import { storyKinds } from '../i18n/types'
 import { NewsSection } from './NewsPage'
 
 /** 各ページへの入口のカード（写真と、写真のどこを見せるか） */
@@ -28,7 +27,7 @@ const localPhotos = [P.forest, P.stars, P.hero]
 
 /**
  * トップページ：大きな写真で宿の雰囲気を伝える（予約はヘッダー・スマホ下部のボタンから）。
- * 下に、お知らせ・WELCOME（宿のコンセプトと宿の物語）・土地の魅力（LOCAL）・各ページへの入口・宿泊プラン（管理画面で更新）
+ * 下に、お知らせ・WELCOME（小見出しつきの紹介）・土地の魅力（LOCAL）・各ページへの入口・宿泊プラン（管理画面で更新）
  */
 export function HomePage({ lang }: { lang: LangCode }) {
   const t = contents[lang]
@@ -36,13 +35,6 @@ export function HomePage({ lang }: { lang: LangCode }) {
   const locale = languages.find((l) => l.code === lang)!.htmlLang
   const plans = usePlans()
   const { hash } = useLocation()
-  // 宿の物語：書いてあるエピソードだけを決まった順に並べ、「これからの思い」は最後に別に出す
-  const episodes = a.story.episodes
-    .filter((ep) => ep.body.some((p) => p.trim()))
-    .sort((x, y) => storyKinds.indexOf(x.kind) - storyKinds.indexOf(y.kind))
-  const stories = episodes.filter((ep) => ep.kind !== 'future')
-  const future = episodes.find((ep) => ep.kind === 'future')
-
   // 以前の「宿について」の URL（/about）から来たときは、WELCOME の場所を見せる
   useEffect(() => {
     if (hash === '#about') document.getElementById('about')?.scrollIntoView()
@@ -63,14 +55,16 @@ export function HomePage({ lang }: { lang: LangCode }) {
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-ink/20 md:bg-linear-to-r md:from-ink/80 md:via-ink/30 md:to-transparent" />
         <div className="on-dark mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
           <p className="kicker">{contents.en.innName.toUpperCase()}</p>
-          <h1 className="mt-4 font-serif text-[min(2.1rem,7vw)] leading-snug font-medium tracking-[0.12em] md:text-6xl md:leading-[1.45]">
+          <h1 className="mt-4 font-serif text-[min(2.1rem,6.4vw)] leading-snug font-medium tracking-[0.06em] md:text-6xl md:tracking-[0.12em] md:leading-[1.45]">
             {t.home.title.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:text-base">{t.home.lead}</p>
+          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:max-w-xl md:text-base">
+            <KeepWords text={t.home.lead} />
+          </p>
         </div>
       </section>
 
@@ -96,53 +90,23 @@ export function HomePage({ lang }: { lang: LangCode }) {
               </Reveal>
             </div>
             <div className="md:col-span-6 md:pt-4">
-              <Reveal className="space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
-                {a.concept.body.map((p) => (
-                  <p key={p}>{p}</p>
+              {/* 小見出しつきの紹介（宿の雰囲気・お料理・まわりの景色） */}
+              <ol className="space-y-12 md:space-y-16">
+                {a.sections.map((sec, i) => (
+                  <li key={sec.title} className={i > 0 ? 'border-t border-border pt-12 md:pt-16' : ''}>
+                    <Reveal>
+                      <h3 className="font-serif text-xl leading-relaxed font-medium md:text-2xl">{sec.title}</h3>
+                      <div className="mt-4 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
+                        {sec.body.map((p) => (
+                          <p key={p}>{p}</p>
+                        ))}
+                      </div>
+                    </Reveal>
+                  </li>
                 ))}
-              </Reveal>
-              {/* 宿の物語：年表ではなく、エピソードを短い文章で */}
-              {stories.length > 0 && (
-                <ol className="mt-12 space-y-12 border-t border-border pt-12 md:mt-16 md:space-y-16 md:pt-16">
-                  {stories.map((ep) => (
-                    <li key={ep.kind}>
-                      <Reveal>
-                        <p className="kicker flex items-center gap-3">
-                          <span aria-hidden="true" className="h-px w-8 bg-current" />
-                          {ep.label}
-                        </p>
-                        <h3 className="mt-3 font-serif text-xl leading-relaxed font-medium md:text-2xl">{ep.title}</h3>
-                        <div className="mt-4 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
-                          {ep.body.map((p) => (
-                            <p key={p}>{p}</p>
-                          ))}
-                        </div>
-                      </Reveal>
-                    </li>
-                  ))}
-                </ol>
-              )}
+              </ol>
             </div>
           </div>
-          {/* これからの思い：WELCOME の締めくくり。予約につなげる */}
-          {future && (
-            <Reveal className="mx-auto mt-16 max-w-2xl border-t border-border pt-14 text-center md:mt-24">
-              <p className="kicker">{future.label}</p>
-              <h3 className="mt-3 font-serif text-2xl leading-relaxed font-medium md:text-3xl">{future.title}</h3>
-              <div className="mt-6 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
-                {future.body.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <Link
-                to={pagePath(lang, 'reserve')}
-                className="mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-bold text-accent-foreground transition hover:brightness-110"
-              >
-                {t.ui.reserveCta}
-                <Icon name="arrowRight" className="size-4" />
-              </Link>
-            </Reveal>
-          )}
         </div>
       </section>
 
@@ -174,7 +138,10 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* 各ページへの入口（PC では画面の幅いっぱい近くまで写真を大きく） */}
       <section className="relative isolate overflow-hidden px-5 py-20 md:px-8 md:py-28">
         <div className="mx-auto max-w-[96rem]">
-          <ul className="grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          <Reveal>
+            <Heading kicker="EXPLORE" title={t.home.cardsHeading} />
+          </Reveal>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:gap-6 lg:grid-cols-3">
             {cards.map((card, i) => (
               <li key={card.page} className={i % 3 === 1 ? 'lg:translate-y-8' : ''}>
                 <Link
@@ -191,7 +158,6 @@ export function HomePage({ lang }: { lang: LangCode }) {
                   <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-ink-foreground md:p-8">
                     <p className="font-serif text-xl md:text-2xl">{t.nav[card.page]}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-foreground/85">{t.home.cards[card.page]}</p>
                     <span className="mt-3 inline-flex items-center gap-1 text-xs text-ink-foreground">
                       {t.ui.more}
                       <Icon name="arrowRight" className="size-3.5 transition group-hover:translate-x-1" />
@@ -209,7 +175,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
       <section className="px-5 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <Heading kicker="PLANS" title={t.pages.plans.title} lead={t.pages.plans.lead} />
+            <Heading kicker="PLANS" title={t.pages.plans.title} lead={t.pages.plans.lead || undefined} />
           </Reveal>
           <ul className="mt-12 flex flex-col gap-5 md:flex-row md:flex-wrap md:justify-center">
             {plans.data?.slice(0, 3).map((plan) => (

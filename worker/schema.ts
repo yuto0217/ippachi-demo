@@ -39,11 +39,15 @@ const statements = [
   // 最初から入れておくプラン（公式サイトに料金がないため、じゃらんの1泊2食付きの料金。すでにあれば何もしない。宿の方が変えた内容は上書きしない）
   `INSERT OR IGNORE INTO plans (id, room_type, price, name_ja, name_en, desc_ja, desc_en, sort_order) VALUES
     ('dinner', 'washitsu', 8300, '1泊2食付き', 'Dinner and breakfast',
-      '屋久島の地魚の夕食（全11品）と朝食付きのプランです。お食事はお部屋でお召し上がりいただきます。早朝に登山へお出かけの日は、朝食をお弁当に替えられます。',
-      'Includes a dinner of 11 dishes of local Yakushima fish, and breakfast, both served in your room. On early-morning hiking days, breakfast can be changed to a boxed meal.', 10),
+      '屋久島の地魚の夕食と朝食付きのプランです。お食事はお部屋でお召し上がりいただきます。早朝に登山へお出かけの日は、朝食をお弁当に替えられます。',
+      'Includes a dinner of local Yakushima fish, and breakfast, both served in your room. On early-morning hiking days, breakfast can be changed to a boxed meal.', 10),
     ('trekking', 'washitsu', 8300, '屋久島トレッキングプラン', 'Yakushima trekking plan',
       '1泊2食付きに、提携しているエコツアーガイドのご紹介が付いたプランです（ガイドの料金は別です）。',
       'Dinner and breakfast, plus an introduction to our partner eco-tour guides (guide fees are separate).', 20)`,
+
+  // 2026-12-05：1泊2食付きの説明から「（全11品）」を外した。宿の方が書き換えた説明は変えない
+  `UPDATE plans SET desc_ja = '屋久島の地魚の夕食と朝食付きのプランです。お食事はお部屋でお召し上がりいただきます。早朝に登山へお出かけの日は、朝食をお弁当に替えられます。' WHERE id = 'dinner' AND desc_ja = '屋久島の地魚の夕食（全11品）と朝食付きのプランです。お食事はお部屋でお召し上がりいただきます。早朝に登山へお出かけの日は、朝食をお弁当に替えられます。'`,
+  `UPDATE plans SET desc_en = 'Includes a dinner of local Yakushima fish, and breakfast, both served in your room. On early-morning hiking days, breakfast can be changed to a boxed meal.' WHERE id = 'dinner' AND desc_en = 'Includes a dinner of 11 dishes of local Yakushima fish, and breakfast, both served in your room. On early-morning hiking days, breakfast can be changed to a boxed meal.'`,
 
   // お知らせ（写真は下の images テーブルに保存し、image_key にそのキーを入れる）
   `CREATE TABLE IF NOT EXISTS news (

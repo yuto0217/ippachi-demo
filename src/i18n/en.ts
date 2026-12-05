@@ -34,7 +34,7 @@ export const en: Content = {
     },
     plans: {
       title: 'Plans',
-      lead: 'Choose a plan and book it directly.',
+      lead: '',
     },
     access: { title: 'Access', lead: 'About 10 minutes by car from Yakushima Airport, and about 3–5 minutes by car from Anbo Port (high-speed ferry).' },
     sightseeing: { title: 'Sightseeing', lead: 'Anbo is a convenient base for early-morning hikes to Jomon Sugi and Mt. Miyanoura.' },
@@ -48,53 +48,32 @@ export const en: Content = {
     more: 'Learn more',
   },
   home: {
-    title: ['Yakushima’s local fish,', 'served in your room.'],
+    title: ['For Yakushima’s local fish,', 'stay at Minshuku Ippachi.'],
     lead: 'A minshuku in Anbo, on the east side of Yakushima, a World Natural Heritage site. It is also a convenient base for early-morning hikes to Jomon Sugi and Mt. Miyanoura.',
     introHeading: 'A small inn in Anbo, Yakushima',
-    cards: {
-      rooms: 'Quiet tatami rooms of 6 and 8 mats, with no TV',
-      cuisine: 'Dinner of local Yakushima fish, in your room',
-      facilities: 'About the inn, and ways to enjoy Yakushima',
-      sightseeing: 'Jomon Sugi, Shiratani Unsuikyo, Matsumine Bridge',
-      access: 'By plane and ferry, and parking',
-      guide: 'Check-in, payment and boxed meals for hiking days',
-    },
+    cardsHeading: 'More about Ippachi',
   },
   about: {
-    concept: {
-      body: [
-        'Ippachi is a single-story wooden minshuku in a quiet, sunny spot just off the prefectural road in Anbo, Yakushima. Dinner is 11 dishes of fish from the waters around Yakushima, and, unusually for Yakushima, it is served in your room.',
-        'Birdsong in the morning and evening, and a sky full of stars at night. We leave out TVs in the rooms on purpose, so you can feel Yakushima’s nature.',
-      ],
-    },
-    story: {
-      episodes: [
-        {
-          kind: 'craft',
-          label: 'What we care about',
-          title: 'Local fish, different every day',
-          body: [
-            'Our dinner has no fixed menu. We serve 11 dishes of seasonal fish from the waters around Yakushima: sashimi, fried, grilled and simmered. We change the dishes every day so guests staying several nights never tire of them.',
-          ],
-        },
-        {
-          kind: 'land',
-          label: 'This place',
-          title: 'The mountains and river of Anbo',
-          body: [
-            'From Matsumine Bridge, about a 15-minute walk from the inn, you can look over the Anbo River gorge and the village of Anbo. From our parking lot you can see Mt. Myojo, long revered by the people of Anbo as a sacred mountain.',
-          ],
-        },
-        {
-          kind: 'future',
-          label: 'Looking ahead',
-          title: 'Relax in Yakushima’s nature',
-          body: [
-            'On the day of an early-morning hike to Jomon Sugi or Mt. Miyanoura, we can make your breakfast into a boxed lunch. After a day on the mountain, rest well in your quiet room. We hope to welcome you warmly, so that you will want to stay with us again.',
-          ],
-        },
-      ],
-    },
+    sections: [
+      {
+        title: 'An inn where you can feel Yakushima’s nature',
+        body: [
+          'Ippachi is a single-story wooden minshuku in a quiet, sunny spot just off the prefectural road in Anbo, Yakushima. Birdsong in the morning and evening, and a sky full of stars at night. We leave out TVs in the rooms on purpose, so you can feel Yakushima’s nature.',
+        ],
+      },
+      {
+        title: 'Local fish, different every day',
+        body: [
+          'Our dinner has no fixed menu. We serve 11 dishes of seasonal fish from the waters around Yakushima: sashimi, fried, grilled and simmered. We change the dishes every day so guests staying several nights never tire of them. Unusually for Yakushima, meals are served in your room.',
+        ],
+      },
+      {
+        title: 'The Anbo River gorge from Matsumine Bridge',
+        body: [
+          'From Matsumine Bridge, about a 15-minute walk from the inn, you can look over the Anbo River gorge and the village of Anbo. From our parking lot you can see Mt. Myojo, long revered by the people of Anbo as a sacred mountain.',
+        ],
+      },
+    ],
     local: {
       heading: 'About Anbo, Yakushima',
       lead: 'A village on the east side of Yakushima, close to the starting points for Jomon Sugi, Mt. Miyanoura and Yakusugi Land. A supermarket, restaurants and souvenir shops are within a 10-minute walk.',
@@ -147,7 +126,7 @@ export const en: Content = {
         name: 'Breakfast',
         style: 'In your room',
         time: '7:00–8:00',
-        text: 'On days you leave early for a hike, breakfast can be changed to a boxed meal (same price). Boxed lunches (600 yen each) can also be ordered at check-in.',
+        text: 'On the day of an early-morning hike to Jomon Sugi or Mt. Miyanoura, breakfast can be changed to a boxed meal (same price). Boxed lunches (600 yen each) can also be ordered at check-in.',
       },
     ],
     menu: {

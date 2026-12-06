@@ -4,11 +4,16 @@
 import { handleAdmin } from './admin.ts'
 import { createBooking, getAvailability } from './booking.ts'
 import { getImage, getNews, getPlans } from './content.ts'
+import { scopedDb } from './db.ts'
 import { json } from './http.ts'
 import { ensureSchema } from './schema.ts'
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, rawEnv) {
+    // プレビューだけ、見本どうしで共有している D1 を使うため、テーブル名に接頭辞（vars の DB_PREFIX）を付けた DB に差し替える（worker/db.ts）。
+    // 本番は DB_PREFIX がなく、この宿の D1 をそのまま使う
+    const prefix = (rawEnv as Env & { DB_PREFIX?: string }).DB_PREFIX
+    const env: Env = Object.assign(Object.create(rawEnv), { DB: scopedDb(rawEnv.DB, prefix) })
     const url = new URL(request.url)
     try {
       await ensureSchema(env.DB)

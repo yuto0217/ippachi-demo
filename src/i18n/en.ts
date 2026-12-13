@@ -50,7 +50,7 @@ export const en: Content = {
   home: {
     title: ['For Yakushima’s local fish,', 'stay at Minshuku Ippachi.'],
     lead: 'A minshuku in Anbo, on the east side of Yakushima, a World Natural Heritage site. It is also a convenient base for early-morning hikes to Jomon Sugi and Mt. Miyanoura. Our meals feature fish from the waters around Yakushima, chosen to match the season.',
-    introHeading: 'Feel the nature of Yakushima and enjoy fresh local fish',
+    introHeading: 'Feel Yakushima’s nature in Anbo and enjoy fresh local fish',
     cardsHeading: 'More about Ippachi',
   },
   about: {
@@ -76,14 +76,14 @@ export const en: Content = {
     ],
     local: {
       heading: 'About Anbo, Yakushima',
-      lead: 'Anbo is a village on the east side of Yakushima, close to the starting points for Jomon Sugi, Mt. Miyanoura and Yakusugi Land. A supermarket, restaurants and souvenir shops are within a 10-minute walk.',
+      lead: 'Anbo is a village on the east side of Yakushima. It is close to the starting points for the World Heritage forests, and at night the sky is full of stars. In Anbo, where the history of yakusugi cedar still remains, you can feel both the nature and the everyday life of Yakushima.',
       items: [
         {
           title: 'World Heritage forests',
           text: 'For Jomon Sugi and Shiratani Unsuikyo, we can introduce our partner eco-tour guides.',
         },
-        { title: 'Birds & stars', text: 'Birdsong in the morning and evening, and a starry sky at night. Mt. Myojo and Mt. Tachu can be seen from the parking lot.' },
-        { title: 'Anbo village', text: 'From Matsumine Bridge, about 15 minutes on foot, you can look out over the Anbo River gorge and the village.' },
+        { title: 'Starry sky', text: 'The inn stands in a quiet spot a little off the prefectural road. On clear nights, you can relax and gaze at a sky filled with stars right around the inn.' },
+        { title: 'Anbo village', text: 'Anbo is the birthplace of Tomari Jochiku, who in the Edo period proposed logging yakusugi cedar to support the islanders’ lives; his grave is still carefully kept. In 1923 a trolley line was laid to carry timber from the mountains beyond Anbo, and the village grew up alongside yakusugi forestry.' },
       ],
     },
   },

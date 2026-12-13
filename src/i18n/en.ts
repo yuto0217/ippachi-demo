@@ -79,10 +79,10 @@ export const en: Content = {
       lead: 'Anbo is a village on the east side of Yakushima. It is close to the starting points for the World Heritage forests, and at night the sky is full of stars. In Anbo, where the history of yakusugi cedar still remains, you can feel both the nature and the everyday life of Yakushima.',
       items: [
         {
-          title: 'World Heritage forests',
+          title: 'Yakushima’s nature',
           text: 'For Jomon Sugi and Shiratani Unsuikyo, we can introduce our partner eco-tour guides.',
         },
-        { title: 'Starry sky', text: 'The inn stands in a quiet spot a little off the prefectural road. On clear nights, you can relax and gaze at a sky filled with stars right around the inn.' },
+        { title: 'Starry sky', text: 'On clear nights, you can relax and gaze at a sky filled with stars right around the inn.' },
         { title: 'Anbo village', text: 'Anbo is the birthplace of Tomari Jochiku, who in the Edo period proposed logging yakusugi cedar to support the islanders’ lives; his grave is still carefully kept. In 1923 a trolley line was laid to carry timber from the mountains beyond Anbo, and the village grew up alongside yakusugi forestry.' },
       ],
     },

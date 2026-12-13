@@ -54,6 +54,8 @@ export function HomePage({ lang }: { lang: LangCode }) {
           className="slow-zoom absolute inset-0 -z-10 size-full object-cover object-[70%_center]"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-ink/20 md:bg-linear-to-r md:from-ink/80 md:via-ink/30 md:to-transparent" />
+        {/* 広い画面では説明が写真の右側まで伸びるため、下からも暗くして読めるようにする */}
+        <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-1/2 bg-linear-to-t from-ink/70 to-transparent md:block" />
         <div className="on-dark mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
           <p className="kicker">{contents.en.innName.toUpperCase()}</p>
           <h1 className="mt-4 font-serif text-[min(2.1rem,6.4vw)] leading-snug font-medium tracking-[0.06em] md:text-6xl md:tracking-[0.12em] md:leading-[1.45]">
@@ -64,7 +66,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
             ))}
           </h1>
           {/* 広い画面では横いっぱい近くまで使い、1文の途中では折り返さない（文ごとに inline-block。fukinotou-demo のコミット 884d72f） */}
-          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:max-w-3xl md:text-base">
+          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:max-w-none md:text-base">
             {t.home.lead.split(/(?<=[。.])\s*/).map((sentence, i) => (
               <span key={i} className="md:inline-block">
                 <KeepWords text={sentence} />
@@ -86,7 +88,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
           <ol className="mt-12 space-y-16 md:mt-16 md:space-y-24">
             {a.sections.map((sec, i) => (
               <li key={sec.title}>
-                <MediaRow image={welcomePhotos[i % welcomePhotos.length]} reverse={i % 2 === 1}>
+                <MediaRow image={welcomePhotos[i % welcomePhotos.length]} reverse={i % 2 === 1} wideText>
                   <h3 className="font-serif text-xl leading-relaxed font-medium md:text-2xl">{sec.title}</h3>
                   <div className="mt-4 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
                     {sec.body.map((p) => (

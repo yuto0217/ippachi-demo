@@ -3,6 +3,7 @@
  * 実在の宿の写真ではないので、本番公開前にすべて宿からいただいた写真に差し替える（WebP・横幅 1200〜1536px）
  * 写真を足すときは、ここに追加してから各ページで使う
  */
+import bridge from './bridge.webp'
 import dinner from './dinner.webp'
 import forest from './forest.webp'
 import hero from './hero.webp'
@@ -23,4 +24,6 @@ export const photos = {
   room,
   /** 星空 */
   stars,
+  /** 渓谷に架かる高い橋と、その先の集落と海（松峰大橋のイメージ。2026年12月13日に Figma で生成） */
+  bridge,
 }

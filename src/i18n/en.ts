@@ -49,8 +49,8 @@ export const en: Content = {
   },
   home: {
     title: ['For Yakushima’s local fish,', 'stay at Minshuku Ippachi.'],
-    lead: 'A minshuku in Anbo, on the east side of Yakushima, a World Natural Heritage site. It is also a convenient base for early-morning hikes to Jomon Sugi and Mt. Miyanoura.',
-    introHeading: 'A small inn in Anbo, Yakushima',
+    lead: 'A minshuku in Anbo, on the east side of Yakushima, a World Natural Heritage site. It is also a convenient base for early-morning hikes to Jomon Sugi and Mt. Miyanoura. Our meals feature fish from the waters around Yakushima, chosen to match the season.',
+    introHeading: 'Feel the nature of Yakushima and enjoy fresh local fish',
     cardsHeading: 'More about Ippachi',
   },
   about: {
@@ -76,7 +76,7 @@ export const en: Content = {
     ],
     local: {
       heading: 'About Anbo, Yakushima',
-      lead: 'A village on the east side of Yakushima, close to the starting points for Jomon Sugi, Mt. Miyanoura and Yakusugi Land. A supermarket, restaurants and souvenir shops are within a 10-minute walk.',
+      lead: 'Anbo is a village on the east side of Yakushima, close to the starting points for Jomon Sugi, Mt. Miyanoura and Yakusugi Land. A supermarket, restaurants and souvenir shops are within a 10-minute walk.',
       items: [
         {
           title: 'World Heritage forests',

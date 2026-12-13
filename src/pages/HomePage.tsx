@@ -8,6 +8,7 @@ import { SiteFrame } from '../components/SiteFrame'
 import { Heading, Icon, KeepWords, Reveal } from '../components/ui'
 import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
 import { NewsSection } from './NewsPage'
+import { MediaRow } from './parts'
 
 /** 各ページへの入口のカード（写真と、写真のどこを見せるか） */
 const cards: { page: SitePage; image: string; position?: string }[] = [
@@ -19,8 +20,8 @@ const cards: { page: SitePage; image: string; position?: string }[] = [
   { page: 'guide', image: P.room },
 ]
 
-/** WELCOME の写真（1枚だけ。宿の物語の横にも止めておく） */
-const welcomePhoto = P.dinner
+/** WELCOME の写真（about.sections の並び順：星空（宿のまわりの自然）・部屋食の夕食・松峰大橋と安房の集落） */
+const welcomePhotos = [P.stars, P.dinner, P.bridge]
 
 /** 土地の魅力（LOCAL）の写真（文章の並び順：屋久島の森・星空・安房） */
 const localPhotos = [P.forest, P.stars, P.hero]
@@ -71,42 +72,26 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* お知らせ（管理画面で更新。1件もなければ出さない）。宿の紹介より先に見せる */}
       <NewsSection lang={lang} />
 
-      {/* WELCOME：宿のコンセプトと宿の物語を1つの区切りに。写真は1枚だけ（広い画面では文章の横に止めておく） */}
+      {/* WELCOME：小見出しつきの3つの紹介。写真と文章を左右交互に並べる（写真は画面の端まで大きく） */}
       <section id="about" className="scroll-mt-32 overflow-x-clip px-5 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <Heading kicker="WELCOME" title={t.home.introHeading} />
           </Reveal>
-          {/* 写真は横幅の半分から画面の左端まで大きく、画面の高さいっぱい近くで物語の横に止めておく */}
-          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
-            <div className="-mx-5 md:sticky md:top-32 md:col-span-6 md:mx-0 md:self-start">
-              <Reveal>
-                <img
-                  src={welcomePhoto}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover md:bleed-left md:aspect-auto md:h-[min(calc(100svh-10rem),50rem)]"
-                />
-              </Reveal>
-            </div>
-            <div className="md:col-span-6 md:pt-4">
-              {/* 小見出しつきの紹介（宿の雰囲気・お料理・まわりの景色） */}
-              <ol className="space-y-12 md:space-y-16">
-                {a.sections.map((sec, i) => (
-                  <li key={sec.title} className={i > 0 ? 'border-t border-border pt-12 md:pt-16' : ''}>
-                    <Reveal>
-                      <h3 className="font-serif text-xl leading-relaxed font-medium md:text-2xl">{sec.title}</h3>
-                      <div className="mt-4 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
-                        {sec.body.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                      </div>
-                    </Reveal>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
+          <ol className="mt-12 space-y-16 md:mt-16 md:space-y-24">
+            {a.sections.map((sec, i) => (
+              <li key={sec.title}>
+                <MediaRow image={welcomePhotos[i % welcomePhotos.length]} reverse={i % 2 === 1}>
+                  <h3 className="font-serif text-xl leading-relaxed font-medium md:text-2xl">{sec.title}</h3>
+                  <div className="mt-4 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
+                    {sec.body.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </MediaRow>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

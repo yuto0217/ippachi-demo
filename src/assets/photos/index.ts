@@ -11,19 +11,43 @@ import room from './room.webp'
 import sashimi from './sashimi.webp'
 import stars from './stars.webp'
 
-export const photos = {
-  /** 外観（ハイビスカスの垣根のある木造平屋） */
-  hero,
-  /** 屋久島の苔むした森 */
-  forest,
-  /** 夕食の一例（和室でのお膳） */
-  dinner,
-  /** 地魚のお刺身 */
-  sashimi,
-  /** 6畳の和室 */
-  room,
-  /** 星空 */
-  stars,
-  /** 渓谷に架かる高い橋と、その先の集落と海（松峰大橋のイメージ。2026年12月13日に Figma で生成） */
-  bridge,
+/** 写真の枠（テンプレートと同じ名前）。bath1・bath2 は温泉・お風呂のページ（sitePages に 'onsen' がある宿）だけで使う */
+type PhotoSet = {
+  hero: string
+  exterior: string
+  welcome: string
+  lounge: string
+  room1: string
+  room2: string
+  meal1: string
+  meal2: string
+  food: string
+  spot1: string
+  spot2: string
+  bath1?: string
+  bath2?: string
+}
+
+export const photos: PhotoSet = {
+  /** トップの大きな写真（屋久島の苔むした森） */
+  hero: forest,
+  /** 外観（ハイビスカスの垣根のある木造平屋。アクセス・ご利用案内などのページの上・コンセプトの1枚目） */
+  exterior: hero,
+  /** コンセプトの2枚目（屋久島の森） */
+  welcome: forest,
+  /** 館内のページの上・トップの写真の2枚目・館内の1つ目（外観） */
+  lounge: hero,
+  /** 客室（6畳の和室） */
+  room1: room,
+  room2: room,
+  /** お食事（夕食の一例） */
+  meal1: dinner,
+  /** お食事（地魚のお刺身） */
+  meal2: sashimi,
+  /** 土地の恵み（地魚のお刺身。コンセプトの3枚目） */
+  food: sashimi,
+  /** 星空（コンセプトの4枚目） */
+  spot1: stars,
+  /** 松峰大橋（周辺を楽しむのページの上・トップの写真の3枚目） */
+  spot2: bridge,
 }

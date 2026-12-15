@@ -317,6 +317,23 @@ export const en: Content = {
     online: 'Check availability online',
     onlineNote: 'This is a sample site. Bookings made here are not sent to the inn.',
   },
+  variants: {
+    a: {
+      hero: ['Walk the Yakushima forest,', 'savor local fish.'],
+      concept: 'A small single-story wooden minshuku in Anbo, Yakushima. We serve local fish that changes every day and help you plan your hikes.',
+      points: [
+        { title: 'Local fish, every day', body: 'Eleven dishes of fish from around Yakushima, changed daily even for long stays.' },
+        { title: 'Rooms without TV', body: 'Enjoy birdsong and starry skies — the nature of Yakushima.' },
+        { title: 'Handy for early hikes', body: 'On hiking days to Jomon Sugi, breakfast can be packed as a lunch box.' },
+      ],
+    },
+    b: {
+      hero: 'In Anbo, Yakushima',
+      intro:
+        'In a quiet spot in Anbo, on the east side of Yakushima, is a small single-story wooden minshuku. Birdsong in the morning and evening, and a sky full of stars at night. In the evening, local fish from around Yakushima is served in your room.',
+      closing: 'Relax to the sounds of Yakushima’s nature.',
+    },
+  },
   news: {
     heading: 'News',
     lead: 'News and seasonal notes from the inn.',
